@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Sensi Lab FF — configurações, HUD e treino para Free Fire.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Sensi Lab FF</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263653;--txt:#f2f6ff;--muted:#9aabc7;--cyan:#55e6dc;--violet:#9d8cff;--orange:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#202653 0,transparent 34%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 16px;max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:#07111d;font-weight:1000;font-size:20px;box-shadow:0 8px 30px #55e6dc30}
+h1{font-size:20px;margin:0;letter-spacing:.5px}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.pill{border:1px solid #31516b;color:var(--cyan);border-radius:99px;padding:7px 10px;font-size:11px;font-weight:800;white-space:nowrap}
+main{max-width:1080px;margin:auto;padding:0 16px 100px}.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#16243b,#12172b);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#55e6dc12;right:-45px;top:-70px}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:1.6px}.hero h2{font-size:27px;line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:580px;margin:0 0 15px;line-height:1.5}
+.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(100deg,var(--cyan),#9af4cb);color:#06131b;font-weight:900;cursor:pointer}
+.btn.secondary{background:#202e47;color:var(--txt);border:1px solid var(--line)}.btn.small{padding:9px 12px;font-size:12px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:16px 0;scrollbar-width:none}.tabs button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 14px;border-radius:12px;font-weight:800}.tabs button.active{color:#07131a;background:var(--cyan);border-color:var(--cyan)}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;min-width:0}.card h3{margin:0 0 5px;font-size:16px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;gap:8px;color:#cbd7eb;font-size:13px;margin-bottom:8px}.field output{color:var(--cyan);font-weight:900}input[type=range]{width:100%;accent-color:var(--cyan)}select,input[type=text]{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0b1423;color:var(--txt);outline:none}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.value{background:#0b1423;border:1px solid var(--line);border-radius:12px;padding:12px}.value b{display:block;font-size:22px;color:var(--cyan)}.value span{font-size:11px;color:var(--muted)}
+.notice{border-left:3px solid var(--orange);padding:10px 12px;background:#ffb45412;color:#d8c9ac;font-size:12px;line-height:1.5;border-radius:0 10px 10px 0;margin-top:13px}
+.hudbox{height:260px;border:1px solid #334563;border-radius:15px;background:linear-gradient(145deg,#17243a,#0d1524);position:relative;overflow:hidden;margin-top:12px}
+.huditem{position:absolute;background:#55e6dc24;border:1px solid var(--cyan);color:var(--txt);border-radius:10px;padding:9px 11px;font-size:11px;font-weight:800;user-select:none}
+.targetzone{height:260px;border-radius:15px;background:radial-gradient(circle,#1d2b45,#0a1220);border:1px solid var(--line);position:relative;overflow:hidden;margin:12px 0}
+.target{position:absolute;width:43px;height:43px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,#fff 0 12%,#ff7777 14% 37%,#fff 40% 48%,#ff7777 50%);box-shadow:0 0 20px #ff777766;cursor:pointer}
+.statline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.statline span:last-child{color:var(--cyan);font-weight:800}
+footer{max-width:1080px;margin:auto;padding:0 18px 28px;color:var(--muted);font-size:11px;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#090d18eF;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;backdrop-filter:blur(12px)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero h2{font-size:24px}header{padding-top:17px}.pill{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><div class="mark">S</div><div><h1>SENSI LAB <span style="color:var(--cyan)">FF</span></h1><p>Seu espaço de configuração e treino</p></div></div><div class="pill">APP • VERSÃO 1.0</div></header>
+<main>
+<section class="hero"><div class="eyebrow">CENTRAL DO JOGADOR</div><h2>Configure. Treine.<br><span style="color:var(--cyan)">Evolua no seu ritmo.</span></h2><p>Organize sua sensibilidade, monte seu HUD e pratique precisão em um só lugar. As configurações são sugestões ajustáveis — teste no treinamento do jogo.</p><button class="btn" onclick="go('sensi')">Montar minha sensi</button></section>
+<nav class="tabs" aria-label="Navegação">
+<button class="active" data-tab="inicio">Início</button><button data-tab="sensi">Gerador de sensi</button><button data-tab="hud">HUD</button><button data-tab="treino">Treino de mira</button><button data-tab="desempenho">Desempenho</button><button data-tab="salvos">Salvos</button>
+</nav>
+<section id="inicio" class="panel active">
+<div class="grid">
+<div class="card"><h3>🎯 Gerador de sensibilidade</h3><p class="muted">Crie um ponto de partida de acordo com seu aparelho e seu jeito de jogar.</p><button class="btn small" onclick="go('sensi')">Abrir gerador</button></div>
+<div class="card"><h3>▦ Organizador de HUD</h3><p class="muted">Planeje tamanhos e posições antes de ajustar os controles dentro do Free Fire.</p><button class="btn small" onclick="go('hud')">Montar HUD</button></div>
+<div class="card"><h3>◎ Treino de precisão</h3><p class="muted">Faça uma rodada rápida de toques em alvos para acompanhar sua consistência.</p><button class="btn small" onclick="go('treino')">Começar treino</button></div>
+<div class="card"><h3>⚡ Desempenho do aparelho</h3><p class="muted">Confira configurações seguras para manter o jogo estável e o celular bem cuidado.</p><button class="btn small" onclick="go('desempenho')">Ver recomendações</button></div>
+</div>
+</section>
+<section id="sensi" class="panel">
+<div class="grid">
+<div class="card"><h3>Gerador personalizado</h3><p class="muted">Escolha o aparelho e ajuste o estilo. O resultado é uma sugestão para testar, não uma alteração automática no jogo.</p>
+<div class="field"><label>Marca</label><select id="brand"><option>Xiaomi / POCO</option><option>Samsung</option><option>Motorola</option><option>Apple</option><option>Realme</option><option>Outro Android</option></select></div>
+<div class="field"><label>Modelo do aparelho</label><input id="model" type="text" placeholder="Ex.: POCO X6 Neo"></div>
+<div class="field"><label>Estilo de jogo</label><select id="style"><option value="rapida">Puxada rápida</option><option value="equilibrada">Equilibrada</option><option value="controle">Mais controle</option></select></div>
+<div class="field"><label>Velocidade de arrasto <output id="dragVal">60</output></label><input id="drag" type="range" min="1" max="100" value="60"></div>
+<div class="field"><label>Tamanho do botão de tiro <output id="fireVal">48%</output></label><input id="fire" type="range" min="30" max=" ba" value="48"></div>
+<button class="btn" id="generate">Gerar sugestão</button>
+</div>
+<div class="card"><h3>Seu perfil sugerido</h3><p class="muted" id="profileDesc">Configure as opções e gere uma sugestão.</p>
+<div class="values" id="sensValues"><div class="value"><b>—</b><span>Geral</span></div><div class="value"><b>—</b><span>Ponto vermelho</span></div><div class="value"><b>—</b><span>2x</span></div><div class="value"><b>—</b><span>4x</span></div><div class="value"><b>—</b><span>AWM</span></div><div class="value"><b>—</b><span>Olhadinha</span></div></div>
+<button class="btn secondary small" id="saveSensi">Salvar perfil</button><button class="btn secondary small" id="copySensi">Copiar valores</button>
+<div class="notice">Use os valores como referência e faça pequenos ajustes no campo de treinamento. O resultado varia conforme aparelho, atualização e preferência.</div>
+</div>
+</div>
+</section>
+<section id="hud" class="panel">
+<div class="grid">
+<div class="card"><h3>Organizador visual de HUD</h3><p class="muted">Prévia ilustrativa para planejar seus controles. A alteração final é feita manualmente nas configurações do jogo.</p>
+<div class="field"><label>Botão de tiro <output id="hudFireVal">48%</output></label><input id="hudFire" type="range" min="30" max="100" value="48"></div>
+<div class="field"><label>Opacidade <output id="opacityVal">80%</output></label><input id="opacity" type="range" min="20" max="100" value="80"></div>
+<div class="field"><label>Posição horizontal do tiro <output id="posVal">82%</output></label><input id="pos" type="range" min="10" max="95" value="82"></div>
+<button class="btn secondary small" id="resetHud">Restaurar prévia</button>
+</div>
+<div class="card"><h3>Prévia de layout</h3><div class="hudbox" id="hudbox"><div class="huditem" style="left:7%;top:12%">MAPA</div><div class="huditem" style="left:8%;bottom:12%">MOVIMENTO</div><div class="huditem" id="fireHud" style="left:82%;top:55%;border-radius:50%;width:55px;height:55px;display:grid;place-items:center">TIRO</div><div class="huditem" style="right:8%;top:14%">PULAR</div><div class="huditem" style="right:8%;bottom:12%">AGACHAR</div></div><p class="muted">A prévia não se conecta ao Free Fire e não aplica alterações automaticamente.</p></div>
+</div>
+</section>
+<section id="treino" class="panel">
+<div class="grid">
+<div class="card"><h3>Treino de toque e precisão</h3><p class="muted">Toque nos alvos que aparecem. É um exercício simples de coordenação, independente do jogo.</p><div class="values"><div class="value"><b id="score">0</b><span>Pontos</span></div><div class="value"><b id="time">30</b><span>Segundos</span></div><div class="value"><b id="hits">0</b><span>Acertos</span></div><div class="value"><b id="rate">0</b><span>Toques/seg.</span></div></div><button class="btn" id="startTrain">Iniciar rodada</button><div class="targetzone" id="targetzone"><span class="muted" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px">Pressione “Iniciar rodada”<br>e toque nos alvos.</span></div></div>
+<div class="card"><h3>Dicas para praticar</h3><div class="statline"><span>Comece devagar</span><span>Consistência</span></div><div class="statline"><span>Mantenha o pulso relaxado</span><span>Conforto</span></div><div class="statline"><span>Faça pausas entre rodadas</span><span>Descanso</span></div><div class="statline"><span>Compare resultados ao longo do tempo</span><span>Evolução</span></div><p class="muted">Este mini treino não mede sua habilidade dentro do Free Fire; serve apenas como exercício de toque na tela.</p></div>
+</div>
+</section>
+<section id="desempenho" class="panel">
+<div class="grid">
+<div class="card"><h3>Checklist de desempenho</h3><p class="muted">Ajustes seguros que podem ajudar a manter uma experiência estável.</p>
+<label class="statline"><span>Fechar apps que não está usando</span><input type="checkbox"></label>
+<label class="statline"><span>Manter espaço livre no aparelho</span><input type="checkbox"></label>
+<label class="statline"><span>Ativar modo de desempenho nativo, se disponível</span><input type="checkbox"></label>
+<label class="statline"><span>Evitar jogar enquanto o aparelho está muito quente</span><input type="checkbox"></label>
+<label class="statline"><span>Usar conexão Wi-Fi estável</span><input type="checkbox"></label>
+<label class="statline"><span>Manter jogo e sistema atualizados</span><input type="checkbox"></label>
+</div>
+<div class="card"><h3>O que é possível ajustar?</h3><div class="statline"><span>FPS</span><span>Dentro do limite do aparelho</span></div><div class="statline"><span>Taxa de atualização</span><span>Configuração do sistema</span></div><div class="statline"><span>Ping</span><span>Depende da rede/servidor</span></div><div class="statline"><span>Temperatura</span><span>Ventilação e carga</span></div><div class="notice">Nenhum site consegue garantir ping menor, FPS acima do limite físico ou mira automática apenas por gerar um código. Evite instalar APKs desconhecidos ou compartilhar sua senha da conta.</div></div>
+</div>
+</section>
+<section id="salvos" class="panel"><div class="card"><h3>Perfis salvos neste aparelho</h3><p class="muted">Seus perfis ficam armazenados localmente neste navegador.</p><div id="savedList" class="muted">Nenhum perfil salvo ainda.</div></div></section>
+</main>
+<footer>Sensi Lab FF é uma ferramenta independente de organização e treino. Não é afiliada à Garena e não altera arquivos, memória, rede ou funcionamento do Free Fire. Free Fire é uma marca de seus respectivos titulares.</footer>
+<div class="bottom"><button class="btn small" id="installBtn" style="display:none">＋ Instalar Sensi Lab</button><span id="installHint" class="muted">Você pode adicionar este app à tela inicial pelo menu do navegador.</span></div>
+<script>
+const tabs=[...document.querySelectorAll('[data-tab]')];
+function go(id){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='salvos')renderSaved()}
+tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+const $=id=>document.getElementById(id);
+function bindRange(id,out,suffix=''){const el=$(id);const update=()=>$(out).textContent=el.value+suffix;el.addEventListener('input',update);update()}
+bindRange('drag','dragVal');bindRange('fire','fireVal','%');bindRange('hudFire','hudFireVal','%');bindRange('opacity','opacityVal','%');bindRange('pos','posVal','%');
+let current=null;
+$('generate').onclick=()=>{
+ const drag=+$('drag').value, style=$('style').value;
+ const base=style==='rapida'?{g:190,r:180,x:170,q:160,a:35,o:180}:style==='controle'?{g:155,r:145,x:130,q:115,a:25,o:145}:{g:175,r:165,x:150,q:140,a:30,o:165};
+ const factor=(drag-50)*.35;
+ current={marca:$('brand').value,modelo:$('model').value||'Meu aparelho',estilo:$('style').selectedOptions[0].text,geral:clamp(base.g+factor),red:clamp(base.r+factor),x2:clamp(base.x+factor*.8),x4:clamp(base.q+factor*.65),awm:clamp(base.a+factor*.25),olhadinha:clamp(base.o+factor),botao:$('fire').value};
+ const names=[['geral','Geral'],['red','Ponto vermelho'],['x2','Mira 2x'],['x4','Mira 4x'],['awm','AWM'],['olhadinha','Olhadinha']];
+ $('sensValues').innerHTML=names.map(([k,n])=>`<div class="value"><b>${current[k]}</b><span>${n}</span></div>`).join('');
+ $('profileDesc').textContent=current.modelo+' • '+current.marca+' • '+current.estilo;
+};
+function clamp(n){return Math.max(0,Math.min(200,Math.round(n)))}
+$('saveSensi').onclick=()=>{if(!current){alert('Gere uma sugestão primeiro.');return}let a=JSON.parse(localStorage.getItem('sensiProfiles')||'[]');a.unshift({...current,data:new Date().toLocaleDateString('pt-BR')});localStorage.setItem('sensiProfiles',JSON.stringify(a.slice(0,20)));alert('Perfil salvo neste aparelho.');};
+$('copySensi').onclick=async()=>{if(!current){alert('Gere uma sugestão primeiro.');return}let t=Object.entries(current).map(([k,v])=>k+': '+v).join('\\n');try{await navigator.clipboard.writeText(t);alert('Valores copiados!')}catch(e){alert(t)}};
+function renderSaved(){let a=JSON.parse(localStorage.getItem('sensiProfiles')||'[]');$('savedList').innerHTML=a.length?a.map((p,i)=>`<div class="statline"><span><b>${esc(p.modelo)}</b><br><small>${esc(p.estilo)} • ${p.data}</small></span><span>${p.geral} geral <button class="btn secondary small" onclick="delSaved(${i})">Excluir</button></span></div>`).join(''):'Nenhum perfil salvo ainda.'}
+function delSaved(i){let a=JSON.parse(localStorage.getItem('sensiProfiles')||'[]');a.splice(i,1);localStorage.setItem('sensiProfiles',JSON.stringify(a));renderSaved()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateHud(){let size=+$('hudFire').value,opacity=+$('opacity').value,pos=+$('pos').value;let el=$('fireHud');el.style.width=(size+7)+'px';el.style.height=(size+7)+'px';el.style.left=pos+'%';el.style.opacity=opacity/100}
+['hudFire','opacity','pos'].forEach(id=>$(id).addEventListener('input',updateHud));
+$('resetHud').onclick=()=>{$('hudFire').value=48;$('opacity').value=80;$('pos').value=82;['hudFire','opacity','pos'].forEach(id=>$(id).dispatchEvent(new Event('input')));};
+let timer=null,remaining=30,score=0,hits=0,active=false;
+function spawn(){let z=$('targetzone');z.innerHTML='';let t=document.createElement('button');t.className='target';t.setAttribute('aria-label','Alvo');t.style.left=Math.random()*Math.max(1,z.clientWidth-50)+'px';t.style.top=Math.random()*Math.max(1,z.clientHeight-50)+'px';t.onclick=()=>{if(!active)return;score+=10;hits++;$('score').textContent=score;$('hits').textContent=hits;$('rate').textContent=(hits/(30-remaining||1)).toFixed(1);spawn()};z.appendChild(t)}
+$('startTrain').onclick=()=>{clearInterval(timer);remaining=30;score=0;hits=0;active=true;['score','hits','rate'].forEach(id=>$(id).textContent='0');$('time').textContent=remaining;$('startTrain').textContent='Rodada em andamento';spawn();timer=setInterval(()=>{remaining--;$('time').textContent=remaining;if(remaining<=0){clearInterval(timer);active=false;$('targetzone').innerHTML='<span class="muted" style="position:absolute;inset:0;display:grid;place-items:center">Rodada concluída!<br>Toque em iniciar para jogar novamente.</span>';$('startTrain').textContent='Jogar novamente'}},1000)};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').style.display='inline-block';$('installHint').style.display='none'});
+$('installBtn').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').style.display='none';};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

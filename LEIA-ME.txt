@@ -1,0 +1,16 @@
+SENSI LAB FF — pacote PWA
+
+Conteúdo:
+- index.html: aplicativo
+- manifest.webmanifest: configuração de instalação
+- sw.js: cache offline
+- icon.svg: ícone
+
+Como instalar no Android:
+1. Hospede os arquivos em um endereço HTTPS (por exemplo, em uma hospedagem estática).
+2. Abra o endereço no Chrome.
+3. Use "Instalar app" ou "Adicionar à tela inicial".
+
+Também é possível abrir index.html diretamente para testar, mas a instalação como PWA e o modo offline exigem hospedagem HTTPS ou localhost.
+
+Os perfis são guardados localmente no navegador do aparelho. Não há login, pagamento ou coleta de dados.
